@@ -15,7 +15,7 @@ export function LegalNotice({ children }: { children: ReactNode }) {
   return <div role="note" className="legal-notice"><p className="legal-notice-label">Initial website policy</p>{children}</div>;
 }
 
-export function LegalBody({ children }: { children: ReactNode }) {
+export function LegalBody({ children, contactHref = "/contact", contactLabel = "Questions? Contact us" }: { children: ReactNode; contactHref?: string; contactLabel?: string }) {
   const headings = Children.toArray(children).filter((child) => isValidElement<{ heading?: string }>(child) && typeof child.props.heading === "string").map((child) => (child as React.ReactElement<{ heading: string }>).props.heading);
-  return <section className="legal-body"><Container><div className="legal-layout"><aside className="legal-sidebar"><p>On this page</p><nav aria-label="Policy sections">{headings.map((heading) => <a key={heading} href={"#" + sectionId(heading)}>{heading}</a>)}</nav><a className="text-link" href="/contact">Questions? Contact us <span aria-hidden="true">↗</span></a></aside><div className="legal-document theme-panel">{children}</div></div></Container></section>;
+  return <section className="legal-body"><Container><div className="legal-layout"><aside className="legal-sidebar"><p>On this page</p><nav aria-label="Policy sections">{headings.map((heading) => <a key={heading} href={"#" + sectionId(heading)}>{heading}</a>)}</nav><a className="text-link" href={contactHref}>{contactLabel} <span aria-hidden="true">↗</span></a></aside><div className="legal-document theme-panel">{children}</div></div></Container></section>;
 }

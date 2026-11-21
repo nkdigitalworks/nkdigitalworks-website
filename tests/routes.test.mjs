@@ -49,7 +49,7 @@ const gate = (env = {}) =>
     encoding: "utf8",
   });
 
-const PAGES = ["/", "/about", "/apps", "/apps/noorlife", "/apps/lumitale", "/apps/colorwonder", "/contact", "/privacy", "/terms"];
+const PAGES = ["/", "/about", "/apps", "/apps/noorlife", "/apps/lumitale", "/apps/colorwonder", "/colorwonder/privacy", "/contact", "/privacy", "/terms"];
 
 describe("production build (LumiTale legal pages withheld)", { skip: !built && "run npm run build first" }, () => {
   let server;
@@ -153,6 +153,39 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
       const r = await fetch(server.base + p);
       assert.equal(r.status, 404, p);
     }
+  });
+
+  test("ColorWonder describes the implemented app without offering downloads or purchases", () => {
+    const body = html["/apps/colorwonder"].body;
+    const main = body.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+    for (const text of ["365 pictures", "Simple, Detailed and Advanced", "Daily inspiration", "Parent-controlled sharing", "public download", "colorwonder@nkdigitalworks.com"]) {
+      assert.ok(main.includes(text), text);
+    }
+    for (const category of ["Animals", "Space", "Nature", "Vehicles", "Fantasy", "Ocean"]) assert.ok(main.includes(category), category);
+    assert.ok(main.includes('href="/colorwonder/privacy"'));
+    assert.ok(main.includes('href="mailto:colorwonder@nkdigitalworks.com?subject=ColorWonder%20support"'));
+    assert.ok(!/play\.google\.com|apps\.apple\.com|Buy now|Start free trial/i.test(main));
+  });
+
+  test("ColorWonder privacy is published, app-specific and discoverable", async () => {
+    const body = html["/colorwonder/privacy"].body;
+    assert.ok(body.includes('href="https://nkdigitalworks.com/colorwonder/privacy"'));
+    assert.ok(!body.includes('content="noindex, nofollow"'));
+    assert.ok(body.includes("Effective 21 November 2026"));
+    assert.ok(!body.includes("Local preview — not published"));
+    for (const text of ["90 days", "GoDaddy Microsoft 365", "off by default", "colorwonder@nkdigitalworks.com"]) assert.ok(body.includes(text), text);
+    assert.ok(body.includes('href="/apps/colorwonder"'));
+    assert.ok(body.includes('href="/privacy"'));
+    const xml = await (await fetch(server.base + "/sitemap.xml")).text();
+    assert.ok(xml.includes("https://nkdigitalworks.com/colorwonder/privacy</loc>"), "published privacy policy is in the sitemap");
+  });
+
+  test("ColorWonder support is reachable from Contact and privacy from the footer", () => {
+    const contact = html["/contact"].body;
+    assert.ok(contact.includes("ColorWonder support"));
+    assert.ok(contact.includes('href="mailto:colorwonder@nkdigitalworks.com?subject=ColorWonder%20support"'));
+    assert.ok(html["/"].body.includes('href="/colorwonder/privacy"'));
+    assert.ok(html["/apps"].body.includes("365 pictures"));
   });
 
   test("every internal link on every page resolves", async () => {

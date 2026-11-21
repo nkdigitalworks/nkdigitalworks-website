@@ -706,3 +706,8 @@
 .product-card.has-promotional-art .app-card-artwork { position:absolute; inset:0; width:100%; height:100%; max-width:none; }
 .product-card.has-promotional-art .app-card-artwork .product-card-image { width:100%; height:100%; object-fit:contain; border-radius:0; }
 .concept-art-label { position:absolute; bottom:10px; left:12px; color:#d5e4ff; background:#050c23b8; border:1px solid #6d87b040; border-radius:4px; padding:4px 7px; font-size:8px; line-height:1.4; letter-spacing:.06em; text-transform:uppercase; }
+
+/* ColorWonder family information follows the existing product-page theme. */
+.colorwonder-family-panel { padding:clamp(24px,4vw,48px); }
+.colorwonder-family-panel h2 { font-size:clamp(25px,3vw,36px); line-height:1.25; margin:18px 0; }
+.colorwonder-family-panel p { color:#acbdd8; line-height:1.9; max-width:900px; margin:16px 0; }

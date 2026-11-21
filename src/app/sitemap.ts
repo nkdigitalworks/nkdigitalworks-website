@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((app) => page(app.href, "monthly", 0.7)),
     page("/contact", "yearly", 0.5),
     page("/privacy", "yearly", 0.3),
+    page("/colorwonder/privacy", "yearly", 0.3),
     page("/terms", "yearly", 0.3),
     // LumiTale's policies only once they are published (Phase 3J-AU gate);
     // never local drafts.

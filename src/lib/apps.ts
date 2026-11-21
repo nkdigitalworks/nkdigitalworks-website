@@ -95,7 +95,7 @@ export const apps: AppEntry[] = [
   {
     slug: "colorwonder",
     name: "ColorWonder",
-    summary: "A colourful creative experience for young artists to colour, paint and explore their imagination.",
+    summary: "A calm colouring studio with 365 pictures, six collections, three detail levels and saved artwork for young artists.",
     category: "Creativity · Colouring",
     status: "launching-soon",
     statusLabel: "Launching soon · Sneak peek",
