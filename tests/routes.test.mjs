@@ -224,13 +224,19 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
   });
 
   test("no secret, privileged key or LumiTale draft text in the build output", () => {
-    const pattern = /sb_secret_[A-Za-z0-9_-]{10,}|sk-ant-[A-Za-z0-9_-]{10,}|"role":"service_role"|-----BEGIN [A-Z ]*PRIVATE KEY-----|LEGAL REVIEW REQUIRED|data-legal-review|data-legal-decision|data-draft-banner/;
+    const secretPattern = /sb_secret_[A-Za-z0-9_-]{10,}|sk-ant-[A-Za-z0-9_-]{10,}|"role":"service_role"|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
+    const draftPattern = /LEGAL REVIEW REQUIRED|data-legal-review|data-legal-decision|data-draft-banner/;
     const scan = (dir) => {
       for (const name of readdirSync(dir)) {
         const full = path.join(dir, name);
         if (statSync(full).isDirectory()) scan(full);
         else if (/\.(js|html|json|css|txt|map)$/.test(name)) {
-          assert.ok(!pattern.test(readFileSync(full, "utf8")), full);
+          const content = readFileSync(full, "utf8");
+          assert.ok(!secretPattern.test(content), full);
+          // Server JS legitimately contains the validator's DRAFT_MARKERS regex.
+          // Check draft leakage in rendered output and publicly served files.
+          const serverCode = full.includes(path.join(".next", "server")) && /\.(js|map)$/.test(name);
+          if (!serverCode) assert.ok(!draftPattern.test(content), full);
         }
       }
     };
