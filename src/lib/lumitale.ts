@@ -57,6 +57,6 @@ export const lumitaleSafety: string[] = [
 ];
 
 export const lumitaleSupport = {
-  email: "nkdigitalworks@outlook.com",
-  mailto: `mailto:nkdigitalworks@outlook.com?subject=${encodeURIComponent("LumiTale support")}`,
+  email: "lumitale@nkdigitalworks.com",
+  mailto: `mailto:lumitale@nkdigitalworks.com?subject=${encodeURIComponent("LumiTale support")}`,
 } as const;
