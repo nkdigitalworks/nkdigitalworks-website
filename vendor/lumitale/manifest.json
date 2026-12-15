@@ -1,16 +1,26 @@
 {
   "source": "LumiTale V2 repository",
-  "sourceCommit": "a0b9b5026c6f1302145685c84634b8aa2e35bbbf",
-  "sourceClean": true,
+  "sourceCommit": "ae2aac086a4e27967ba8778471273aae6a5cb0da",
+  "sourceClean": false,
   "publishCheck": {
-    "ready": false,
-    "summary": "WEBSITE PUBLISH: NOT READY (2 of 6 failed)"
+    "ready": true,
+    "summary": "WEBSITE PUBLISH: READY (6 checks)",
+    "command": "dart run tool/website_publish_check.dart docs/legal/publication-candidate/2026-12-15-approved-web"
   },
-  "legalIncluded": false,
-  "legal": {},
+  "legalIncluded": true,
+  "legal": {
+    "assets/config.js": "b963d41b6108171a3dfef216c64a84f765507ccbc6ba7fc6424a8ac853102e24",
+    "assets/lumitale.css": "04707d25eb70830ef9d8a3e2f4eeeef72861ebb984f1f9ee0fa28dd45b01378e",
+    "delete-account/index.html": "39f984da9f125b2a5d60100aeb3549c403c7c9279ee325709edf5263dd25b9aa",
+    "deletion-request.json": "57c060c282e9f7014f12bf66d530d30d6e1305bd7febd57d977337d6770c1fe6",
+    "privacy/index.html": "8ca7086a07fd88791f3b60b00cec652c0b2709b87eeba68cda06d4073e167fbf",
+    "terms/index.html": "574a824f3e85121cb7d59594fa312895784b0bbfc5424c044a4214fe427edfe7"
+  },
   "product": {
     "lumitale-app-icon.png": "896cff01a8dc630679cafcd2466f5a2685ec4e5781b4bd22ba5e2679ebbbe356",
     "lumitale-hero.png": "07dc27dc685d1de4b19297870c054b69d4c3da14f6e334c1af30d35b666ade93",
     "lumitale-wordmark.png": "691fd5d12a23d3270b2188919dac17dbd5a089a7b93dddaa880826dd30e0fa8e"
-  }
+  },
+  "sourcePackage": "docs/legal/publication-candidate/2026-12-15-approved-web",
+  "sourcePackageClean": true
 }
