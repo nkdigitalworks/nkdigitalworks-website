@@ -64,7 +64,7 @@ test("the approved package is intact, dated and contains no draft markers", () =
   assert.deepEqual(publicationProblems(), []);
   for (const route of ["privacy", "terms", "delete-account"]) {
     const html = readFileSync(path.join(ROOT, "vendor", "lumitale", "legal", route, "index.html"), "utf8");
-    const expectedDate = route === "privacy" ? "24 December 2026" : "15 December 2026";
+    const expectedDate = route === "privacy" ? "30 December 2026" : "15 December 2026";
     assert.ok(html.includes(`Effective date: ${expectedDate}`), `${route} effective date`);
     assert.doesNotMatch(html, /NOT PUBLISHED|data-legal-review|data-draft-banner/);
   }
