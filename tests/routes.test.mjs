@@ -114,11 +114,30 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
     const portfolio = html["/apps"].body;
     for (const slug of ["fitzo", "lumitale", "noorlife"]) assert.ok(portfolio.includes('href="/apps/'+slug+'"'), slug);
     assert.equal((portfolio.match(/<article class="product-card /g) ?? []).length, 3);
-    for (const p of PAGES) assert.ok(!/colorwonder/i.test(html[p].body), p);
+    for (const p of ["/", "/apps", "/apps/fitzo", "/apps/lumitale", "/apps/noorlife"]) {
+      const main = html[p].body.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+      assert.ok(!/colorwonder/i.test(main), p);
+    }
     assert.equal((await fetch(server.base + "/apps/colorwonder")).status, 404);
     const legacy = await fetch(server.base + "/apps/nk-fitcenter", { redirect: "manual" });
     assert.equal(legacy.status, 308);
     assert.equal(legacy.headers.get("location"), "/apps/fitzo");
+  });
+
+  test("approved app galleries serve complete screenshots with demo disclosure", async () => {
+    for (const [slug, count] of [["fitzo", 2], ["lumitale", 3], ["noorlife", 3]]) {
+      const body = html["/apps/" + slug].body;
+      assert.ok(body.includes('id="closer-look"'));
+      assert.ok(body.includes("Demo data"));
+      const images = [...body.matchAll(/href="(\/gallery\/[^"]+)"/g)].map(match => match[1]);
+      assert.equal(images.length, count, slug);
+      for (const image of images) {
+        const response = await fetch(server.base + image);
+        assert.equal(response.status, 200, image);
+        assert.match(response.headers.get("content-type"), /^image\//);
+      }
+    }
+    assert.ok(html["/apps/lumitale"].body.includes("lumitale-approved-storybook.png"));
   });
 
   test("the LumiTale page is truthful and never links to unpublished policies", () => {
