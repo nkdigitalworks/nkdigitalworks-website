@@ -48,7 +48,16 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    return [{ source: "/lumitale/:path*", headers: lumitaleSecurityHeaders }];
+    // The separate approved support page connects only to preparation; legal publication remains gated.
+    const supportHeaders = lumitaleSecurityHeaders.map((header) =>
+      header.key === "Content-Security-Policy"
+        ? { ...header, value: header.value.replace("https://jvvjjoplfyruyzsuxmkd.supabase.co", "https://bpqqbwyiwgafeorsdsth.supabase.co") }
+        : header.key === "Cache-Control" ? { ...header, value: "no-store" } : header);
+    return [
+      { source: "/lumitale/:path*", headers: lumitaleSecurityHeaders },
+      { source: "/lumitale/verify-deletion-request", headers: [...supportHeaders, {key: "X-Robots-Tag", value: "noindex, nofollow"}] },
+      { source: "/support-verification-assets/:path*", headers: supportHeaders },
+    ];
   },
 };
 

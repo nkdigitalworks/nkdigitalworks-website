@@ -49,7 +49,7 @@ const gate = (env = {}) =>
     encoding: "utf8",
   });
 
-const PAGES = ["/", "/about", "/apps", "/apps/noorlife", "/apps/lumitale", "/apps/fitzo", "/contact", "/privacy", "/terms"];
+const PAGES = ["/", "/about", "/apps", "/apps/noorlife", "/apps/lumitale", "/apps/fitzo", "/colorwonder/privacy", "/contact", "/privacy", "/terms"];
 
 describe("production build (LumiTale legal pages withheld)", { skip: !built && "run npm run build first" }, () => {
   let server;
@@ -147,6 +147,19 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
     }
   });
 
+  test("ColorWonder privacy is published, app-specific and discoverable", async () => {
+    const body = html["/colorwonder/privacy"].body;
+    assert.ok(body.includes('href="https://nkdigitalworks.com/colorwonder/privacy"'));
+    assert.ok(!body.includes('content="noindex, nofollow"'));
+    assert.ok(body.includes("Effective 21 November 2026"));
+    assert.ok(!body.includes("Local preview — not published"));
+    for (const text of ["90 days", "GoDaddy Microsoft 365", "off by default", "colorwonder@nkdigitalworks.com"]) assert.ok(body.includes(text), text);
+    assert.ok(body.includes('href="/apps"'));
+    assert.ok(body.includes('href="/privacy"'));
+    const xml = await (await fetch(server.base + "/sitemap.xml")).text();
+    assert.ok(xml.includes("https://nkdigitalworks.com/colorwonder/privacy</loc>"), "published privacy policy is in the sitemap");
+  });
+
   test("every internal link on every page resolves", async () => {
     const links = new Set();
     for (const p of PAGES) {
@@ -183,13 +196,19 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
   });
 
   test("no secret, privileged key or LumiTale draft text in the build output", () => {
-    const pattern = /sb_secret_[A-Za-z0-9_-]{10,}|sk-ant-[A-Za-z0-9_-]{10,}|"role":"service_role"|-----BEGIN [A-Z ]*PRIVATE KEY-----|LEGAL REVIEW REQUIRED|data-legal-review|data-legal-decision|data-draft-banner/;
+    const secretPattern = /sb_secret_[A-Za-z0-9_-]{10,}|sk-ant-[A-Za-z0-9_-]{10,}|"role":"service_role"|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
+    const draftPattern = /LEGAL REVIEW REQUIRED|data-legal-review|data-legal-decision|data-draft-banner/;
     const scan = (dir) => {
       for (const name of readdirSync(dir)) {
         const full = path.join(dir, name);
         if (statSync(full).isDirectory()) scan(full);
         else if (/\.(js|html|json|css|txt|map)$/.test(name)) {
-          assert.ok(!pattern.test(readFileSync(full, "utf8")), full);
+          const content = readFileSync(full, "utf8");
+          assert.ok(!secretPattern.test(content), full);
+          // Server JS legitimately contains the validator's DRAFT_MARKERS regex.
+          // Check draft leakage in rendered output and publicly served files.
+          const serverCode = full.includes(path.join(".next", "server")) && /\.(js|map)$/.test(name);
+          if (!serverCode) assert.ok(!draftPattern.test(content), full);
         }
       }
     };

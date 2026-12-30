@@ -920,3 +920,7 @@
 /* Approved portrait splash artwork stays fully visible in the LumiTale hero. */
 .lumitale-detail .lumitale-splash-art { display:flex; flex-direction:column; align-items:center; }
 .lumitale-detail .lumitale-splash-art img { width:min(100%,360px); height:auto; object-fit:contain; }
+/* ColorWonder family information follows the existing product-page theme. */
+.colorwonder-family-panel { padding:clamp(24px,4vw,48px); }
+.colorwonder-family-panel h2 { font-size:clamp(25px,3vw,36px); line-height:1.25; margin:18px 0; }
+.colorwonder-family-panel p { color:#acbdd8; line-height:1.9; max-width:900px; margin:16px 0; }

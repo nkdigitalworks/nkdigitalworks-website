@@ -138,6 +138,32 @@ export function publicationProblems(legalDir = VENDOR_LEGAL) {
       problems.push(`${route}: canonical URL is not ${APPROVED_ORIGIN}/lumitale/${route}`);
     }
   }
+  // The owner-selected email route requires no public backend credentials.
+  // Require accepted operation, exact support contact and script-free intake;
+  // keep the legacy direct-form key checks below for packages without metadata.
+  const requestFile = path.join(legalDir, "deletion-request.json");
+  if (existsSync(requestFile)) {
+    let request;
+    try { request = JSON.parse(readFileSync(requestFile, "utf8")); }
+    catch { return [...problems, "email request: invalid metadata"]; }
+    const email = "lumitale@nkdigitalworks.com";
+    if (request?.mode !== "support_email" || request?.email !== email || request?.automatic_deletion !== false) {
+      problems.push("email request: invalid mode or support contact");
+    }
+    if (request?.operationally_verified !== true) problems.push("email request: operating acceptance missing");
+    const configPath = path.join(legalDir, "assets", "config.js");
+    const config = existsSync(configPath) ? readFileSync(configPath, "utf8") : "";
+    if (!/supabaseUrl:\s*""/.test(config) || !/publishableKey:\s*""/.test(config)) {
+      problems.push("email request: backend configuration must be empty");
+    }
+    const deletionPath = path.join(legalDir, "delete-account", "index.html");
+    const deletion = existsSync(deletionPath) ? readFileSync(deletionPath, "utf8") : "";
+    if (!deletion.includes('id="external-deletion-request"') || !deletion.includes(`href="mailto:${email}?subject=`) || !deletion.includes("Email a deletion request")) {
+      problems.push("email request: prominent request link missing");
+    }
+    if (/<script\b|<form\b/i.test(deletion)) problems.push("email request: scripts and forms are forbidden");
+    return problems;
+  }
   const configFile = path.join(legalDir, "assets", "config.js");
   const config = existsSync(configFile) ? readFileSync(configFile, "utf8") : "";
   const field = (name) => config.match(new RegExp(`${name}:\\s*"([^"]*)"`))?.[1];

@@ -9,7 +9,7 @@ const description = "Get in touch with NK Digitalworks for studio enquiries, col
 export const metadata: Metadata = { title: "Contact", description, alternates: { canonical: "/contact" }, openGraph: { ...baseOpenGraph, title: "Contact — NK Digitalworks", description, url: "/contact" }, twitter: { title: "Contact — NK Digitalworks", description } };
 export default function ContactPage() {
  return <>
-   <PageHero eyebrow="Let’s connect" title="Your next conversation starts here." lede="Have a question, an idea, or something you would like to share? Get in touch with the studio or contact LumiTale support directly." />
+   <PageHero eyebrow="Let’s connect" title="Your next conversation starts here." lede="Have a question, an idea, or something you would like to share? Get in touch with the studio or contact the support team for your app directly." />
    <section className="contact-page-section"><Container>
      <div className="contact-grid">
        <article className="theme-panel contact-option"><span className="contact-symbol" aria-hidden="true">↗</span><p className="product-category">The studio</p><h2>General enquiries</h2><p>For questions about NK Digitalworks, collaboration, or any of our applications.</p><a href={"mailto:" + site.email} className="contact-email">{site.email}</a><ButtonLink href={enquiryMailto} arrow>Email the studio</ButtonLink></article>
