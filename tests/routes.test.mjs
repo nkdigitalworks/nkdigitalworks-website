@@ -49,7 +49,7 @@ const gate = (env = {}) =>
     encoding: "utf8",
   });
 
-const PAGES = ["/", "/about", "/apps", "/apps/noorlife", "/apps/lumitale", "/apps/colorwonder", "/contact", "/privacy", "/terms"];
+const PAGES = ["/", "/about", "/apps", "/apps/noorlife", "/apps/lumitale", "/apps/fitzo", "/contact", "/privacy", "/terms"];
 
 describe("production build (LumiTale legal pages withheld)", { skip: !built && "run npm run build first" }, () => {
   let server;
@@ -94,23 +94,12 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
     }
   });
 
-  test("NoorLife has its own page with the original content (3J-AX)", () => {
-    const home = html["/apps/noorlife"].body;
-    for (const text of [
-      "Not another app. A more thoughtful way forward.",
-      "Built quietly. Revealed carefully.",
-      "Stay close to what comes next.",
-      "noorlife-logo-robot-pointing-transparent.png",
-      'id="signal"',
-      'id="status"',
-      'id="about"',
-      'id="contact"',
-    ]) {
-      assert.ok(home.includes(text), text);
-    }
-    assert.match(home, /<h1[^>]*>[\s\S]*?Something thoughtful[\s\S]*?is taking shape\.[\s\S]*?<\/h1>/);
-    assert.ok(home.includes("<title>NoorLife — Something Thoughtful Is Taking Shape</title>"));
-    assert.ok(home.includes('href="https://nkdigitalworks.com/apps/noorlife"'), "own canonical URL");
+  test("NoorLife has the correct product name and canonical route", async () => {
+    const page = html["/apps/noorlife"].body;
+    for (const text of ["NoorLife", "Muslim lifestyle", "offline guide", "locally", "In development"]) assert.ok(page.includes(text), text);
+    const old = await fetch(server.base + "/apps/noor-ai", { redirect: "manual" });
+    assert.equal(old.status, 308);
+    assert.equal(old.headers.get("location"), "/apps/noorlife");
   });
 
   test("navigation: Home, About, Our Apps, Contact; footer reaches both apps and the policies", () => {
@@ -121,18 +110,21 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
     assert.ok(html["/apps"].body.includes('aria-current="page"'), "active route is marked");
   });
 
-  test("the portfolio lists NoorLife and LumiTale with their own pages", () => {
-    const apps = html["/apps"].body;
-    assert.ok(apps.includes(">NoorLife</a>") && apps.includes('href="/apps/noorlife"'));
-    assert.ok(apps.includes('href="/apps/lumitale"') && apps.includes(">LumiTale</a>"));
-    assert.ok(apps.includes('>ColorWonder</a>') && apps.includes('href="/apps/colorwonder"'));
-    assert.equal((apps.match(/Launching soon · Sneak peek/g) ?? []).length >= 3, true);
+  test("the portfolio contains the three active products and excludes paused ColorWonder", async () => {
+    const portfolio = html["/apps"].body;
+    for (const slug of ["fitzo", "lumitale", "noorlife"]) assert.ok(portfolio.includes('href="/apps/'+slug+'"'), slug);
+    assert.equal((portfolio.match(/<article class="product-card /g) ?? []).length, 3);
+    for (const p of PAGES) assert.ok(!/colorwonder/i.test(html[p].body), p);
+    assert.equal((await fetch(server.base + "/apps/colorwonder")).status, 404);
+    const legacy = await fetch(server.base + "/apps/nk-fitcenter", { redirect: "manual" });
+    assert.equal(legacy.status, 308);
+    assert.equal(legacy.headers.get("location"), "/apps/fitzo");
   });
 
   test("the LumiTale page is truthful and never links to unpublished policies", () => {
     const page = html["/apps/lumitale"].body;
-    assert.ok(page.includes("Every Night Begins with Magic."));
-    assert.ok(page.includes("not yet available to download"));
+    assert.ok(page.includes("A story for every little world"));
+    assert.ok(page.includes("not a public download release"));
     assert.ok(page.includes("will be published here before the app is released"));
     assert.ok(!page.includes('href="/lumitale/'), "no links to withheld legal pages");
     // All three LumiTale pages are named, clearly marked as awaiting approval.
@@ -143,7 +135,7 @@ describe("production build (LumiTale legal pages withheld)", { skip: !built && "
     // Web deletion is not claimed while the page is unpublished.
     assert.ok(!page.includes("from the app or on the web"));
     assert.ok(page.includes("A web deletion page is being prepared and is not available yet."));
-    for (const forbidden of ["play.google.com", "apps.apple.com", "Download on", "Get it on", "subscription", "narrat"]) {
+    for (const forbidden of ["play.google.com", "apps.apple.com", "Download on", "Get it on", "subscription"]) {
       assert.ok(!page.toLowerCase().includes(forbidden.toLowerCase()), forbidden);
     }
   });

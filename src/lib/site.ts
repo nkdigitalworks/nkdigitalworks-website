@@ -1,24 +1,6 @@
 import type { Metadata } from "next";
 
-/**
- * Public content model for the NoorLife pre-launch page and the shared site
- * chrome.
- *
- * DISCLOSURE BOUNDARY (NoorLife) — this file compiles into the public bundle.
- * About NoorLife it may carry only: that NK Digital Works is building it, that
- * the product is called NoorLife, that it is an intelligent, human-centred
- * digital experience being designed thoughtfully, that it is coming to mobile,
- * and that it is in private development. (Other applications have their own
- * pages and content models in src/lib/apps.ts; Phase 3J-AU.)
- *
- * It must NOT carry internal structure names or counts, product categories,
- * feature descriptions, layout or navigation detail, AI boundaries, integrations,
- * plans or pricing.
- *
- * `url` is the canonical production domain (apex, no www). It is the single
- * source for metadataBase, canonical tags, Open Graph/Twitter URLs, sitemap.xml
- * entries and the robots.txt host — change it here and nowhere else.
- */
+/** Shared studio identity and canonical production domain. Product previews reflect verified local project details and do not imply release availability. */
 export const site = {
   name: "NK Digital Works",
   product: "NoorLife",
@@ -40,7 +22,7 @@ export const seo = {
 export const companySeo = {
   title: "NK Digitalworks — Building Meaningful Digital Experiences",
   description:
-    "NK Digital Works is an independent software studio building mobile applications, including NoorLife, LumiTale and ColorWonder. All three are launching soon; explore a sneak peek.",
+    "NK Digital Works is an independent software studio building mobile applications and SaaS products, including Fitzo, LumiTale and NoorLife. Explore a first look at fitness management SaaS, family storytelling and Muslim lifestyle experiences.",
 } as const;
 
 /**

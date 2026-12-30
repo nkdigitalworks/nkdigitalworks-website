@@ -1,25 +1,11 @@
-/**
- * LumiTale product content (Phase 3J-AU). Every statement is a verified fact
- * from the LumiTale V2 repository as of 2026-10-10:
- * - parent-controlled: the parent holds the account; children have no accounts;
- * - child profiles (display name, age 3–9, avatar, preferences) under the parent;
- * - illustrated story library by theme, with a full-screen reading mode;
- * - My Stories (created stories): keep up to 10, remove, delete, report with
- *   fixed reasons;
- * - story creation from fixed choices only (no free text, no chat); the AI
- *   service is not enabled yet;
- * - account deletion in the app (the web deletion page is not available
- *   until LumiTale's legal pages are published).
- * Not claimed (not available): store availability, narration/audio,
- * subscriptions, unlimited generation, AI-safety guarantees.
- */
+/** Product overview refreshed from the current local LumiTale project. Development capabilities do not imply a public release. */
 export const lumitale = {
   name: "LumiTale",
-  tagline: "Every Night Begins with Magic.",
+  tagline: "A story for every little world",
   intro:
     "LumiTale is a bedtime storytelling app for families with children aged about 3 to 9. A parent sets everything up and stays in control; the child gets a calm, magical story at the end of the day.",
   availability:
-    "LumiTale is launching soon. This is a sneak peek at an app in development; it is not yet available to download, and there are no store listings yet.",
+    "LumiTale is launching soon. This is a sneak peek at the current development project, not a public download release. Store availability will be announced when ready.",
 } as const;
 
 export type Feature = { title: string; copy: string };
@@ -33,6 +19,8 @@ export const lumitaleFeatures: Feature[] = [
     title: "An illustrated story library",
     copy: "Stories are organised by theme — bedtime, adventure, animals, magical, space and learning — and open in a calm, full-screen reading mode.",
   },
+  { title: "Reading, listening & read-along", copy: "The current project includes narration and read-along work, alongside language and narrator preferences. These experiences are being reviewed before release." },
+  { title: "A calmer bedtime routine", copy: "Story timers, favourites and bedtime-routine tools are part of the current development project, helping families shape their own evening experience." },
 ];
 
 export const lumitaleParentControl: string[] = [
@@ -46,7 +34,7 @@ export const lumitaleCreation: string[] = [
   "Stories are created from fixed choices only: the hero (one of your children or an invented hero), a theme and a length.",
   "There is no free-text prompt and no chat.",
   "Created stories can be kept in My Stories (up to ten at a time), removed or deleted.",
-  "AI story creation is being prepared and is not switched on yet.",
+  "Story creation, narration and read-along experiences are being developed and reviewed before release. Availability depends on the release configuration.",
 ];
 
 export const lumitaleSafety: string[] = [

@@ -1,3 +1,4 @@
+import { CloserLookGallery } from "@/components/apps/closer-look-gallery";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,12 +15,7 @@ import {
 import { lumitaleLegalPages, lumitaleLegalState } from "@/lib/lumitale-legal";
 import { baseOpenGraph, site } from "@/lib/site";
 
-/*
- * LumiTale's own page (Phase 3J-AU). LumiTale's approved Option A colours are
- * scoped to this page (lt-* tokens); the company chrome around it is unchanged.
- * Visuals are approved LumiTale artwork synced from the LumiTale V2 repository
- * (scripts/sync-lumitale.mjs); there are no screenshots and no store links.
- */
+// Approved LumiTale Master Preview royal theme.
 const app = appBySlug("lumitale");
 
 export const metadata: Metadata = {
@@ -94,17 +90,7 @@ export default function LumiTalePage() {
             <p className="text-xs font-semibold tracking-[0.2em] text-lt-soft uppercase">
               An app by {site.name}
             </p>
-            <h1 className="mt-6">
-              <Image
-                src="/apps/lumitale/lumitale-wordmark.png"
-                alt={lumitale.name}
-                width={720}
-                height={240}
-                priority
-                sizes="(min-width: 640px) 320px, 240px"
-                className="h-auto w-60 sm:w-80"
-              />
-            </h1>
+            <h1 className="mt-6 splash-lumitale-wordmark">LumiTale</h1>
             <p className="mt-6 font-display text-2xl font-bold text-lt-gold sm:text-3xl">
               {lumitale.tagline}
             </p>
@@ -117,18 +103,11 @@ export default function LumiTalePage() {
               {app.statusLabel}
             </p>
           </div>
-          {/* 8. Approved product visual: the Screen 00 splash artwork */}
-          <Image
-            src="/apps/lumitale/lumitale-hero.png"
-            alt="Two children flying on an open storybook past a crescent moon and a smiling star"
-            width={1200}
-            height={800}
-            priority
-            sizes="(min-width: 1024px) 548px, calc(100vw - 48px)"
-            className="h-auto w-full"
-          />
+          <figure className="lumitale-splash-art"><Image src="/brand/products/lumitale-approved-storybook.png" alt="Approved LumiTale artwork: an ornate purple and gold storybook beside a glowing star lamp and a magical night sky" width={1024} height={1536} sizes="(min-width: 1024px) 548px, 100vw" preload /><figcaption>Approved LumiTale splash artwork</figcaption></figure>
         </div>
       </section>
+
+      <CloserLookGallery product="LumiTale" slug="lumitale" />
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 pb-24 lg:px-8 lg:pb-32">
         {/* 2–3. Introduction and key features */}

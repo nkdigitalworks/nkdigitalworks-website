@@ -15,7 +15,7 @@ export function CompanyIntro() {
           </div>
           <div className="studio-intro-copy">
             <p>{site.studio}</p>
-            <p>We design and build our own mobile applications. {new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(apps.map((app) => app.name))} are launching soon. This is a sneak peek at three applications, each with its own identity and a carefully considered experience.</p>
+            <p>We design and build our own mobile applications and SaaS products. {new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(apps.map((app) => app.name))} are taking shape. This is a sneak peek at our portfolio, each with its own identity and a carefully considered experience.</p>
             <Link href="/about" className="text-link">Meet NK Digitalworks <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
@@ -25,7 +25,7 @@ export function CompanyIntro() {
 }
 
 const approach = [
-  { mark: "01", title: "Built for mobile", copy: "Designed for the devices people already carry every day, with clear, considered experiences." },
+  { mark: "01", title: "Built around people", copy: "From mobile experiences to fitness management SaaS, we design for the way people live and work." },
   { mark: "02", title: "An identity of its own", copy: "Every application has its own purpose, its own page and, where needed, its own policies." },
   { mark: "03", title: "Privacy in mind", copy: "This website sets no cookies and runs no analytics. Care for people guides the way we build." },
   { mark: "04", title: "Shared when ready", copy: "Our applications are launching soon. These pages offer a sneak peek; download availability will be announced when ready." },

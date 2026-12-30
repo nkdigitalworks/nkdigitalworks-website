@@ -14,6 +14,6 @@ export function SiteFooter() {
         <div><h2>The essentials</h2><ul>{legalLinks.map((item) => <li key={item.href}><Link href={item.href}>{item.label === "Privacy" ? "Privacy Policy" : "Terms of Use"}</Link></li>)}<li><Link href="/contact">Get in touch</Link></li></ul></div>
       </nav>
     </div>
-    <div className="footer-bottom"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p><p>AI Apps <span aria-hidden="true">·</span> Games <span aria-hidden="true">·</span> Digital Innovation</p></div>
+    <div className="footer-bottom"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p><p>Apps <span aria-hidden="true">·</span> SaaS <span aria-hidden="true">·</span> Digital Innovation</p></div>
   </Container></footer>;
 }
